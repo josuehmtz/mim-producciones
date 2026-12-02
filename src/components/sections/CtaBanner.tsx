@@ -16,7 +16,7 @@ export function CtaBanner() {
             sizes="(min-width: 80rem) 1240px, 100vw"
             className="absolute inset-0 -z-10 size-full object-cover opacity-45"
           />
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(5_7_12/0.55),rgb(5_7_12/0.95))]" />
+          <div className="absolute inset-0 -z-10 bg-vignette" />
 
           <h2 id="cta-title" className="mx-auto max-w-3xl text-2xl">
             ¿Tienes un evento en puerta?{' '}

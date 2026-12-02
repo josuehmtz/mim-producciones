@@ -19,7 +19,7 @@ interface FormFieldProps {
 
 /** Clases compartidas por todos los controles del formulario. */
 export const controlClass =
-  'min-h-12 w-full rounded-md border border-ink-line bg-ink/60 px-4 py-3 text-base text-fg placeholder:text-fg-subtle transition-[border-color,box-shadow] duration-200 focus:border-led focus:shadow-[0_0_0_3px_rgb(61_191_240/0.18)] focus:outline-none aria-[invalid=true]:border-danger'
+  'min-h-12 w-full rounded-md border border-ink-line bg-ink/60 px-4 py-3 text-base text-fg placeholder:text-fg-subtle transition-[border-color,box-shadow] duration-200 focus:border-led focus:shadow-focus focus:outline-none aria-[invalid=true]:border-danger'
 
 /** Campo de formulario accesible: etiqueta, control, ayuda y mensaje de error enlazados. */
 export function FormField({ label, required, error, hint, className, children }: FormFieldProps) {

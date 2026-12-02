@@ -5,6 +5,7 @@ import { useScrolled } from '../../hooks/useScrolled'
 import { cn } from '../../utils/cn'
 import { quoteUrl } from '../../utils/links'
 import { Button } from '../ui/Button'
+import { IconButton } from '../ui/IconButton'
 import { Logo } from '../ui/Logo'
 
 const sectionIds = navItems.map((item) => item.id)
@@ -40,12 +41,12 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ease-out',
+        'fixed inset-x-0 top-0 z-(--z-header) transition-[background-color,box-shadow] duration-500 ease-out',
         // Con el menú abierto el fondo es sólido: backdrop-filter crearía un
         // containing block que rompería el panel fijo del menú móvil.
         open && 'bg-ink',
         !open && scrolled && 'bg-ink/75 backdrop-blur-xl backdrop-saturate-150',
-        (scrolled || open) && 'shadow-[0_1px_0_var(--color-ink-line)]',
+        (scrolled || open) && 'shadow-hairline',
       )}
     >
       <div className="wrapper flex h-header items-center gap-8">
@@ -85,13 +86,13 @@ export function Header() {
           </Button>
         </div>
 
-        <button
+        <IconButton
           ref={toggleRef}
-          type="button"
-          className="grid size-11 place-items-center rounded-full border border-ink-line lg:hidden"
+          variant="outline"
+          className="lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          label={open ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setOpen((v) => !v)}
         >
           {/* Hamburguesa: dos líneas que se convierten en una X */}
@@ -109,7 +110,7 @@ export function Header() {
               )}
             />
           </span>
-        </button>
+        </IconButton>
       </div>
 
       <div
@@ -125,7 +126,7 @@ export function Header() {
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex animate-rise items-baseline gap-4 py-2 font-display text-[2.25rem] font-semibold tracking-tight [animation-delay:calc(var(--i)*60ms+60ms)] hover:text-led-light"
+                  className="flex animate-rise items-baseline gap-4 py-2 font-display text-menu font-semibold tracking-tight [animation-delay:calc(var(--i)*60ms+60ms)] hover:text-led-light"
                 >
                   <span className="font-body text-xs font-normal text-led">0{i + 1}</span>
                   {item.label}

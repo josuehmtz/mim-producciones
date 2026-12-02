@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { cn } from '../../utils/cn'
-import { Icon, type IconName } from './Icon'
+import { IconButton } from './IconButton'
 
 export interface VideoSource {
   src: string
@@ -24,17 +24,6 @@ interface VideoPlayerProps {
   /** Contenido sobrepuesto que depende del estado (p. ej. un ecualizador) */
   overlay?: (state: VideoState) => ReactNode
   className?: string
-}
-
-const controlClass =
-  'grid size-10 place-items-center rounded-full border border-white/20 bg-ink/60 text-fg backdrop-blur-md transition-colors duration-200 hover:border-led hover:text-led [&_svg]:size-4'
-
-function ControlButton(props: { icon: IconName; label: string; onClick: () => void }) {
-  return (
-    <button type="button" onClick={props.onClick} aria-label={props.label} className={controlClass}>
-      <Icon name={props.icon} />
-    </button>
-  )
 }
 
 /**
@@ -94,13 +83,15 @@ export function VideoPlayer({
 
       <div className="absolute right-3 bottom-3 flex gap-2">
         {withSound && (
-          <ControlButton
+          <IconButton
+            size="sm"
             icon={muted ? 'volumeOff' : 'volume'}
             label={muted ? 'Activar sonido' : 'Silenciar'}
             onClick={toggleSound}
           />
         )}
-        <ControlButton
+        <IconButton
+          size="sm"
           icon={playing ? 'pause' : 'play'}
           label={playing ? 'Pausar video' : 'Reproducir video'}
           onClick={() => setPlaying((p) => !p)}

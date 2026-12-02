@@ -48,8 +48,8 @@ export function Hero() {
         <div className="absolute inset-0 bg-hero-scrim" />
         <div className="absolute inset-0 bg-led-grid mask-[linear-gradient(180deg,#000,transparent_70%)] opacity-40" />
         {/* La rejilla se "enciende" bajo el cursor, como un reflector sobre la pantalla */}
-        <div className="absolute inset-0 bg-[radial-gradient(rgb(158_227_255/0.9)_1.2px,transparent_1.8px)] mask-[radial-gradient(240px_circle_at_var(--mx)_var(--my),#000,transparent_75%)] bg-size-[18px_18px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(420px_circle_at_var(--mx)_var(--my),rgb(61_191_240/0.14),transparent_70%)]" />
+        <div className="absolute inset-0 bg-led-grid-lit" />
+        <div className="absolute inset-0 bg-cursor-glow" />
         {/* Brillo de color detrás del título */}
         <div className="absolute top-1/4 -left-40 size-[36rem] rounded-full bg-led/20 blur-[120px]" />
         <div className="absolute -right-40 bottom-0 size-[30rem] rounded-full bg-violet/20 blur-[120px]" />
@@ -104,15 +104,15 @@ export function Hero() {
             <div className="relative w-[min(290px,calc(56svh*9/16))] animate-float">
               <div
                 aria-hidden="true"
-                className="absolute -inset-6 rounded-[2.5rem] bg-brand-gradient opacity-30 blur-2xl"
+                className="absolute -inset-6 rounded-3xl bg-brand-gradient opacity-30 blur-2xl"
               />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-ink shadow-glow">
+              <div className="relative overflow-hidden rounded-2xl border border-line-strong bg-ink shadow-glow">
                 <VideoPlayer
                   sources={showreel}
                   label="Fragmento de un evento producido por MIM Producciones"
                   className="aspect-[9/16]"
                   overlay={({ playing }) => (
-                    <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink/60 px-3 py-1.5 eyebrow text-[0.65rem] text-fg backdrop-blur-md">
+                    <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink/60 px-3 py-1.5 eyebrow text-2xs text-fg backdrop-blur-md">
                       <Equalizer playing={playing} className="h-2.5 text-led" /> Showreel
                     </span>
                   )}
@@ -128,7 +128,7 @@ export function Hero() {
           {stats.map((stat) => (
             <div key={stat.label} className="grid gap-1">
               <dt className="order-2 text-sm text-fg-muted">{stat.label}</dt>
-              <dd className="order-1 font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.75rem)] leading-none font-semibold tracking-tight">
+              <dd className="order-1 font-display text-stat-sm leading-none font-semibold tracking-tight">
                 {'text' in stat ? (
                   stat.text
                 ) : (

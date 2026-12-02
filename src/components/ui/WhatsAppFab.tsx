@@ -33,7 +33,7 @@ export function WhatsAppFab() {
       aria-label="Cotizar por WhatsApp"
       className={cn(
         // bottom-20: deja libre la esquina para la insignia de Netlify (plan gratuito)
-        'fixed right-4 bottom-20 z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/0.7)] transition-[translate,opacity,scale] duration-500 ease-out hover:scale-105 sm:right-6',
+        'fixed right-4 bottom-20 z-(--z-fab) grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-whatsapp transition-[translate,opacity,scale] duration-500 ease-out hover:scale-105 sm:right-6',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
       )}
       tabIndex={visible ? undefined : -1}

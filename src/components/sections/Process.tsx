@@ -29,7 +29,7 @@ export function Process() {
               <div className="grid h-full content-start gap-3 card-surface p-6">
                 <span
                   aria-hidden="true"
-                  className="text-brand-gradient font-display text-[2.75rem] leading-none font-bold"
+                  className="text-brand-gradient font-display text-numeral leading-none font-bold"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
