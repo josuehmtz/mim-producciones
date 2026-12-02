@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { PROJECT_CATEGORIES, siteImages, type Project } from '../../../data/images'
-import { cn } from '../../../utils/cn'
+import { Chip } from '../../ui/Chip'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 import { SectionHeading } from '../../ui/SectionHeading'
@@ -50,20 +50,9 @@ export function Projects() {
           className="flex flex-wrap gap-2"
         >
           {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
-              className={cn(
-                'min-h-10 rounded-full border px-4 text-sm transition-colors duration-200',
-                filter === category
-                  ? 'border-led bg-led text-ink'
-                  : 'border-ink-line text-fg-muted hover:border-fg/40 hover:text-fg',
-              )}
-            >
+            <Chip key={category} pressed={filter === category} onClick={() => setFilter(category)}>
               {category}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

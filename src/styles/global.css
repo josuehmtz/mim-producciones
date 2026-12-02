@@ -15,9 +15,12 @@
   --color-ink-soft: #0a0e17;
   --color-ink-raised: #101624;
   --color-ink-line: rgb(255 255 255 / 0.08);
+  /* Borde más visible: controles flotantes sobre foto o video y botón de contorno */
+  --color-line-strong: rgb(255 255 255 / 0.2);
   --color-fg: #eef2f8;
   --color-fg-muted: #9aa6ba;
-  --color-fg-subtle: #6b778c;
+  /* Mínimo 4.5:1 sobre ink, ink-soft e ink-raised (WCAG AA para texto pequeño) */
+  --color-fg-subtle: #7a869b;
   --color-led: #3dbff0;
   --color-led-light: #9ee3ff;
   --color-led-deep: #0e8ec4;
@@ -25,6 +28,8 @@
   --color-navy: #151a33;
   --color-danger: #ff7a7a;
   --color-success: #4ade80;
+  /* Color oficial de WhatsApp (solo para su botón flotante) */
+  --color-whatsapp: #25d366;
 
   /* Tipografía */
   --font-display: 'Sora Variable', 'Sora', system-ui, sans-serif;
@@ -32,6 +37,7 @@
 
   /* Tamaños fluidos */
   --text-*: initial;
+  --text-2xs: 0.65rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -40,6 +46,12 @@
   --text-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 3.25rem);
   --text-3xl: clamp(2.5rem, 1.5rem + 5vw, 5.75rem);
   --text-stat: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  --text-stat-sm: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
+  /* Enlaces del menú móvil a pantalla completa */
+  --text-menu: 2.25rem;
+  /* Números decorativos: pasos del proceso y marca de agua de los servicios */
+  --text-numeral: 2.75rem;
+  --text-numeral-xl: 5rem;
   /* Titular del hero: crece con el ancho, pero también se limita por el alto de la
      pantalla para que el mensaje completo se lea sin hacer scroll */
   --text-hero: clamp(2.25rem, min(1rem + 3.6vw, 6.4svh), 4.5rem);
@@ -61,7 +73,22 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 28px;
-  --shadow-glow: 0 0 0 1px rgb(61 191 240 / 0.25), 0 18px 60px -20px rgb(61 191 240 / 0.45);
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+  /* Sombras: todas las luminosas derivan de --color-led */
+  --shadow-glow:
+    0 0 0 1px color-mix(in srgb, var(--color-led) 25%, transparent),
+    0 18px 60px -20px color-mix(in srgb, var(--color-led) 45%, transparent);
+  --shadow-glow-sm: 0 0 24px color-mix(in srgb, var(--color-led) 45%, transparent);
+  --shadow-glow-md: 0 0 40px -12px color-mix(in srgb, var(--color-led) 60%, transparent);
+  --shadow-dot: 0 0 10px var(--color-led);
+  --shadow-cta: 0 10px 30px -12px color-mix(in srgb, var(--color-led) 80%, transparent);
+  --shadow-cta-hover: 0 16px 40px -12px color-mix(in srgb, var(--color-led) 90%, transparent);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-led) 18%, transparent);
+  --shadow-hairline: 0 1px 0 var(--color-ink-line);
+  --shadow-overlay: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+  --shadow-whatsapp: 0 12px 30px -8px color-mix(in srgb, var(--color-whatsapp) 70%, transparent);
+  --drop-shadow-glow: 0 0 6px color-mix(in srgb, var(--color-led) 55%, transparent);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-fade-in: fade-in 400ms var(--ease-out);
@@ -201,6 +228,15 @@
 
 /* ---------- Base ---------- */
 @layer base {
+  /* Capas (z-index) de toda la página, de abajo hacia arriba. Uso: z-(--z-header) */
+  :root {
+    --z-above: 2; /* contenido sobre el reflejo .spotlight (que está en z-index 1) */
+    --z-fab: 40;
+    --z-header: 50;
+    --z-progress: 60;
+    --z-skip: 100;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -274,11 +310,21 @@
 
 /* Degradado de marca (cian → violeta) */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(110deg, #9ee3ff 0%, #3dbff0 40%, #7b6cff 100%);
+  background-image: linear-gradient(
+    110deg,
+    var(--color-led-light) 0%,
+    var(--color-led) 40%,
+    var(--color-violet) 100%
+  );
 }
 
 @utility text-brand-gradient {
-  background-image: linear-gradient(110deg, #9ee3ff 0%, #3dbff0 40%, #7b6cff 100%);
+  background-image: linear-gradient(
+    110deg,
+    var(--color-led-light) 0%,
+    var(--color-led) 40%,
+    var(--color-violet) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -288,11 +334,11 @@
 @utility text-shimmer {
   background-image: linear-gradient(
     110deg,
-    #9ee3ff 0%,
-    #3dbff0 25%,
-    #7b6cff 50%,
-    #3dbff0 75%,
-    #9ee3ff 100%
+    var(--color-led-light) 0%,
+    var(--color-led) 25%,
+    var(--color-violet) 50%,
+    var(--color-led) 75%,
+    var(--color-led-light) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -303,15 +349,55 @@
 
 /* Rejilla de puntos tipo pantalla LED (fondo decorativo) */
 @utility bg-led-grid {
-  background-image: radial-gradient(rgb(61 191 240 / 0.16) 1px, transparent 1.6px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-led) 16%, transparent) 1px,
+    transparent 1.6px
+  );
   background-size: 18px 18px;
+}
+
+/* La misma rejilla, más brillante: se revela solo alrededor del cursor (hero) */
+@utility bg-led-grid-lit {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-led-light) 90%, transparent) 1.2px,
+    transparent 1.8px
+  );
+  background-size: 18px 18px;
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent 75%);
+}
+
+/* Halo cian que sigue al cursor (hero) */
+@utility bg-cursor-glow {
+  background-image: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-led) 14%, transparent),
+    transparent 70%
+  );
+}
+
+/* Viñeta oscura sobre la foto de fondo de los banners */
+@utility bg-vignette {
+  background-image: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-ink) 55%, transparent),
+    color-mix(in srgb, var(--color-ink) 95%, transparent)
+  );
 }
 
 /* Oscurece la foto o video de portada para que el texto se lea */
 @utility bg-hero-scrim {
   background:
-    radial-gradient(ellipse at 30% 40%, rgb(5 7 12 / 0.2) 0%, rgb(5 7 12 / 0.75) 75%),
-    linear-gradient(180deg, rgb(5 7 12 / 0.7) 0%, rgb(5 7 12 / 0.15) 35%, rgb(5 7 12 / 1) 100%);
+    radial-gradient(
+      ellipse at 30% 40%,
+      color-mix(in srgb, var(--color-ink) 20%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 75%, transparent) 75%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-ink) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-ink) 15%, transparent) 35%,
+      var(--color-ink) 100%
+    );
 }
 
 /* Desvanece los bordes laterales (carrusel de logotipos) */
@@ -340,7 +426,7 @@
     position: fixed;
     top: --spacing(3);
     left: --spacing(3);
-    z-index: 100;
+    z-index: var(--z-skip);
     padding: --spacing(3) --spacing(6);
     border-radius: var(--radius-sm);
     background: var(--color-led);
@@ -379,7 +465,7 @@
       opacity: 0;
       background: radial-gradient(
         var(--spot-size, 380px) circle at var(--mx, 50%) var(--my, 50%),
-        rgb(61 191 240 / var(--spot-strength, 0.16)),
+        color-mix(in srgb, var(--color-led) calc(var(--spot-strength, 0.16) * 100%), transparent),
         transparent 70%
       );
       transition: opacity 400ms var(--ease-out);

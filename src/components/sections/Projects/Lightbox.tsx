@@ -1,6 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type TouchEvent } from 'react'
 import { largestSrc, type Project } from '../../../data/images'
-import { Icon } from '../../ui/Icon'
+import { IconButton } from '../../ui/IconButton'
 
 interface LightboxProps {
   items: readonly Project[]
@@ -10,10 +10,9 @@ interface LightboxProps {
 
 const SWIPE_THRESHOLD = 50
 
-const roundButton =
-  'absolute grid size-12 place-items-center rounded-full border border-white/15 bg-ink/60 text-fg backdrop-blur-md transition-colors duration-200 hover:border-led hover:text-led [&_svg]:size-[22px]'
 // En celular las flechas bajan junto al pie de foto para no tapar la imagen
-const sideButton = `${roundButton} top-1/2 -translate-y-1/2 max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0`
+const sideButton =
+  'absolute top-1/2 -translate-y-1/2 max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0'
 
 /**
  * Visor de proyectos basado en <dialog> nativo: trampa de foco, Escape,
@@ -75,7 +74,7 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
               key={item.src}
               src={largestSrc(item.src)}
               alt={item.alt}
-              className="h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full animate-zoom rounded-lg object-contain shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)]"
+              className="h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full animate-zoom rounded-lg object-contain shadow-overlay"
             />
             <figcaption className="grid justify-items-center gap-1 text-center">
               <span className="font-display text-lg font-semibold">{item.client}</span>
@@ -88,31 +87,28 @@ export function Lightbox({ items, index, onChange }: LightboxProps) {
             </figcaption>
           </figure>
 
-          <button
-            type="button"
+          <IconButton
+            size="lg"
+            icon="chevronLeft"
+            label="Proyecto anterior"
             className={`${sideButton} left-4`}
             onClick={() => go(-1)}
-            aria-label="Proyecto anterior"
-          >
-            <Icon name="chevronLeft" />
-          </button>
-          <button
-            type="button"
+          />
+          <IconButton
+            size="lg"
+            icon="chevronRight"
+            label="Proyecto siguiente"
             className={`${sideButton} right-4`}
             onClick={() => go(1)}
-            aria-label="Proyecto siguiente"
-          >
-            <Icon name="chevronRight" />
-          </button>
-          <button
-            type="button"
-            className={`${roundButton} top-4 right-4`}
+          />
+          <IconButton
+            size="lg"
+            icon="close"
+            label="Cerrar visor"
+            className="absolute top-4 right-4"
             onClick={() => onChange(null)}
-            aria-label="Cerrar visor"
             autoFocus
-          >
-            <Icon name="close" />
-          </button>
+          />
         </div>
       )}
     </dialog>

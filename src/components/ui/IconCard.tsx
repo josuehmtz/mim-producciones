@@ -30,7 +30,7 @@ export function IconCard({
         className,
       )}
     >
-      <span className="grid size-12 place-items-center rounded-md border border-led/25 bg-led/10 text-led transition-[box-shadow,background-color] duration-300 group-hover:bg-led/20 group-hover:shadow-[0_0_24px_rgb(61_191_240/0.45)] [&_svg]:size-6">
+      <span className="grid size-12 place-items-center rounded-md border border-led/25 bg-led/10 text-led transition-[box-shadow,background-color] duration-300 group-hover:bg-led/20 group-hover:shadow-glow-sm [&_svg]:size-6">
         <Icon name={icon} />
       </span>
       <Heading className="text-xl">{title}</Heading>

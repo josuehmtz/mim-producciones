@@ -27,7 +27,7 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
             className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-linear-to-t from-ink/70 via-transparent to-transparent" />
-          <span className="absolute bottom-5 left-5 font-display text-[5rem] leading-none font-bold text-white/10">
+          <span className="absolute bottom-5 left-5 font-display text-numeral-xl leading-none font-bold text-white/10">
             0{index + 1}
           </span>
         </div>

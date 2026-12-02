@@ -75,10 +75,7 @@ export function Logo({
         ? { 'aria-hidden': true }
         : { role: 'img', 'aria-label': 'MIM Producciones' })}
     >
-      <g
-        fill="var(--color-led)"
-        className={glow ? 'drop-shadow-[0_0_6px_rgb(61_191_240/0.55)]' : undefined}
-      >
+      <g fill="var(--color-led)" className={glow ? 'drop-shadow-glow' : undefined}>
         {dots.map((dot) => (
           <circle
             key={`${dot.cx}-${dot.cy}`}

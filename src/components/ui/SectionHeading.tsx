@@ -27,16 +27,13 @@ export function SectionHeading({
   return (
     <header
       className={cn(
-        'mb-12 grid max-w-[720px] gap-5 lg:mb-16',
+        'mb-12 grid max-w-narrow gap-5 lg:mb-16',
         centered && 'mx-auto justify-items-center text-center',
         className,
       )}
     >
       <p className="inline-flex items-center gap-3 eyebrow text-led">
-        <span
-          aria-hidden="true"
-          className="size-1.5 rounded-full bg-led shadow-[0_0_10px_var(--color-led)]"
-        />
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-led shadow-dot" />
         {eyebrow}
       </p>
       <h2 id={id} className="text-2xl [&_em]:text-brand-gradient [&_em]:not-italic">
